@@ -1,0 +1,10 @@
+build/
+backups/
+.env
+src/private/config.php
+src/private/data/
+src/private/sessions/
+src/private/logs/
+__pycache__/
+node_modules/
+*.db

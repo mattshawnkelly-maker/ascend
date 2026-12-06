@@ -1,0 +1,40 @@
+# Fit — private dashboard, standalone, independent of WordPress.
+Options -Indexes
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /fit/
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteRule ^(index|api)\.php$ - [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, nofollow, noarchive"
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "no-referrer"
+<FilesMatch "^(sw\.js|manifest\.webmanifest)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+<FilesMatch "\.php$">
+ExpiresActive Off
+</FilesMatch>
+<FilesMatch "^(sw\.js|manifest\.webmanifest)$">
+ExpiresActive Off
+</FilesMatch>
+</IfModule>
+
+<IfModule LiteSpeed>
+CacheDisable public /fit/
+</IfModule>
+
+# PHP may drop an error_log here: never serve it.
+<Files "error_log">
+Require all denied
+</Files>
+
+AddType application/manifest+json .webmanifest
