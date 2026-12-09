@@ -1,4 +1,6 @@
-# Fit
+# Ascend
+
+*Built by [Matt Kelly](https://mattshawnkelly.com/workshop/) with an AI agent to train around how ready my body actually is. More at [mattshawnkelly.com/workshop](https://mattshawnkelly.com/workshop/).*
 
 A small, private, single-user training dashboard: a phone-first PWA that decides each morning whether today is a **train**, **easy**, or **recover** day, based on your own HRV, resting heart rate and sleep, and shows the planned session to match.
 
